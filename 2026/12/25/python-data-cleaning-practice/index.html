@@ -125,17 +125,6 @@
     
   </li>
   
-  <li class="hide-on-med-and-down nav-item">
-    
-    <a href="https://95fzjgf4mh-byte.github.io/shanghai-catering-blog/" class="waves-effect waves-light">
-      
-      <i class="fas fa-chart-bar" style="zoom: 0.6;"></i>
-      
-      <span>上海餐饮数据</span>
-    </a>
-    
-  </li>
-  
   <li>
     <a href="#searchModal" class="modal-trigger waves-effect waves-light">
       <i id="searchIcon" class="fas fa-search" title="搜索" style="zoom: 0.85;"></i>
@@ -216,17 +205,6 @@
 			    <i class="fa-fw fas fa-user-circle"></i>
 			
 			关于
-		</a>
-          
-        </li>
-        
-        <li class="m-nav-item">
-	  
-		<a href="https://95fzjgf4mh-byte.github.io/shanghai-catering-blog/" class="waves-effect waves-light">
-			
-			    <i class="fa-fw fas fa-chart-bar"></i>
-			
-			上海餐饮数据
 		</a>
           
         </li>
@@ -339,16 +317,16 @@
                     
                     <div class="article-tag">
                         
-                            <a href="/tags/%E5%8A%B3%E5%8A%A8%E6%95%99%E8%82%B2/">
-                                <span class="chip bg-color">劳动教育</span>
-                            </a>
-                        
                             <a href="/tags/Python/">
                                 <span class="chip bg-color">Python</span>
                             </a>
                         
                             <a href="/tags/%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97/">
                                 <span class="chip bg-color">数据清洗</span>
+                            </a>
+                        
+                            <a href="/tags/%E5%8A%B3%E5%8A%A8%E6%95%99%E8%82%B2/">
+                                <span class="chip bg-color">劳动教育</span>
                             </a>
                         
                     </div>
@@ -404,7 +382,25 @@
 <li><strong>坐标过滤</strong>：保留经度在 120.85～122.12、纬度在 30.68～31.88 范围内的记录，仅保留标准 9 列。</li>
 <li><strong>实测与复核结果</strong>：对课程清洗后成品 <code>上海餐饮_清洗后.xlsx</code> 运行脚本做规范化校验并导出 <code>上海餐饮_清洗后.csv</code>，结果仍为 <strong>64,028 行 × 9 列</strong>（完全重复、空类别&#x2F;行政区、缺失坐标均为 0），已逐列核对与原表数值一致。另用固定规则加扰的 60 行演示样本验证原始流程：清洗后为 <strong>50 行</strong>，去除 10 行重复、剔除冗余城市列，口味按中位数 7.20 填补 8 处、环境按 7.10 填补 3 处。完整清洗脚本与 CSV 可点击下载：<a href="/downloads/result.py">result.py</a>、<a href="/downloads/shanghai-catering-cleaned.csv">上海餐饮_清洗后.csv</a>。</li>
 </ol>
-<h2 id="核心清洗代码（result-py-节选）"><a href="#核心清洗代码（result-py-节选）" class="headerlink" title="核心清洗代码（result.py 节选）"></a>核心清洗代码（result.py 节选）</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 文本字段去首尾空格（不破坏 NaN 与数值类型）</span></span><br><span class="line"><span class="keyword">for</span> col <span class="keyword">in</span> df.<span class="property">columns</span>:</span><br><span class="line">    <span class="keyword">if</span> pd.<span class="property">api</span>.<span class="property">types</span>.<span class="title function_ invoke__">is_string_dtype</span>(df[col]):</span><br><span class="line">        df[col] = df[col].<span class="title function_ invoke__">apply</span>(<span class="keyword">lambda</span> v: v.<span class="title function_ invoke__">strip</span>() <span class="keyword">if</span> <span class="built_in">isinstance</span>(v, <span class="built_in">str</span>) <span class="keyword">else</span> v)</span><br><span class="line"><span class="comment"># 2. 全字段完全重复行去重</span></span><br><span class="line">df = df.<span class="title function_ invoke__">drop_duplicates</span>(keep=<span class="string">&quot;first&quot;</span>)</span><br><span class="line"><span class="comment"># 3. 评分中的 0 视为缺失，按非缺失字段数排序后业务键去重（原始模式）</span></span><br><span class="line"><span class="keyword">for</span> col <span class="keyword">in</span> (<span class="string">&quot;口味&quot;</span>, <span class="string">&quot;环境&quot;</span>, <span class="string">&quot;服务&quot;</span>):</span><br><span class="line">    df[col] = pd.<span class="title function_ invoke__">to_numeric</span>(df[col], errors=<span class="string">&quot;coerce&quot;</span>).<span class="title function_ invoke__">replace</span>(<span class="number">0</span>, pd.<span class="property">NA</span>)</span><br><span class="line">keys = [<span class="string">&quot;类别&quot;</span>, <span class="string">&quot;行政区&quot;</span>, <span class="string">&quot;Lng&quot;</span>, <span class="string">&quot;Lat&quot;</span>]</span><br><span class="line">df[<span class="string">&quot;_n&quot;</span>] = df.<span class="title function_ invoke__">notna</span>().<span class="title function_ invoke__">sum</span>(axis=<span class="number">1</span>)</span><br><span class="line">df = (df.<span class="title function_ invoke__">sort_values</span>(<span class="string">&quot;_n&quot;</span>, ascending=<span class="literal">False</span>)</span><br><span class="line">        .<span class="title function_ invoke__">drop_duplicates</span>(subset=keys, keep=<span class="string">&quot;first&quot;</span>)</span><br><span class="line">        .<span class="title function_ invoke__">drop</span>(columns=<span class="string">&quot;_n&quot;</span>))</span><br><span class="line"><span class="comment"># 4. 中位数填补评分缺失 + 坐标范围过滤 + 导出 CSV</span></span><br><span class="line"><span class="keyword">for</span> col <span class="keyword">in</span> (<span class="string">&quot;口味&quot;</span>, <span class="string">&quot;环境&quot;</span>, <span class="string">&quot;服务&quot;</span>):</span><br><span class="line">    s = pd.<span class="title function_ invoke__">to_numeric</span>(df[col], errors=<span class="string">&quot;coerce&quot;</span>)</span><br><span class="line">    df[col] = s.<span class="title function_ invoke__">fillna</span>(s.<span class="title function_ invoke__">median</span>())</span><br><span class="line">mask = df[<span class="string">&quot;Lng&quot;</span>].<span class="title function_ invoke__">between</span>(<span class="number">120.85</span>, <span class="number">122.12</span>) &amp; df[<span class="string">&quot;Lat&quot;</span>].<span class="title function_ invoke__">between</span>(<span class="number">30.68</span>, <span class="number">31.88</span>)</span><br><span class="line">df[mask][TARGET_COLUMNS].<span class="title function_ invoke__">to_csv</span>(<span class="string">&quot;上海餐饮_清洗后.csv&quot;</span>, index=<span class="literal">False</span>, encoding=<span class="string">&quot;utf-8-sig&quot;</span>)</span><br></pre></td></tr></table></figure>
+<h2 id="核心清洗代码（result-py-节选）"><a href="#核心清洗代码（result-py-节选）" class="headerlink" title="核心清洗代码（result.py 节选）"></a>核心清洗代码（result.py 节选）</h2><pre style="background:#f6f8fa;color:#24292e;padding:14px 18px;border-radius:8px;border:1px solid #dfe3e8;font-family:Consolas,Menlo,monospace;font-size:13px;line-height:1.65;white-space:pre;overflow-x:auto;"># 1. 文本字段去首尾空格（保留数值与空值原样）
+for col in df.columns:
+    if pd.api.types.is_string_dtype(df[col]):
+        df[col] = df[col].apply(lambda v: v.strip() if isinstance(v, str) else v)
+# 2. 全字段完全重复行去重
+df = df.drop_duplicates(keep="first")
+# 3. 评分 0 视为缺失，按非缺失字段数排序后业务键去重（原始模式）
+for col in ("口味", "环境", "服务"):
+    df[col] = pd.to_numeric(df[col], errors="coerce").replace(0, pd.NA)
+keys = ["类别", "行政区", "Lng", "Lat"]
+df["_n"] = df.notna().sum(axis=1)
+df = df.sort_values("_n", ascending=False).drop_duplicates(subset=keys, keep="first")
+# 4. 中位数填补评分缺失 + 坐标范围过滤 + 导出 CSV
+for col in ("口味", "环境", "服务"):
+    s = pd.to_numeric(df[col], errors="coerce")
+    df[col] = s.fillna(s.median())
+mask = df["Lng"].between(120.85, 122.12) & df["Lat"].between(30.68, 31.88)
+result = df[mask][TARGET_COLUMNS].reset_index(drop=True)
+result.to_csv("上海餐饮_清洗后.csv", index=False, encoding="utf-8-sig")</pre>
 
 <h2 id="手工与自动化清洗的对比"><a href="#手工与自动化清洗的对比" class="headerlink" title="手工与自动化清洗的对比"></a>手工与自动化清洗的对比</h2><table>
 <thead>
@@ -585,16 +581,16 @@
                     
                         <div class="article-tag">
                             
-                                <a href="/tags/%E5%8A%B3%E5%8A%A8%E6%95%99%E8%82%B2/">
-                                    <span class="chip bg-color">劳动教育</span>
-                                </a>
-                            
                                 <a href="/tags/Python/">
                                     <span class="chip bg-color">Python</span>
                                 </a>
                             
                                 <a href="/tags/%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97/">
                                     <span class="chip bg-color">数据清洗</span>
+                                </a>
+                            
+                                <a href="/tags/%E5%8A%B3%E5%8A%A8%E6%95%99%E8%82%B2/">
+                                    <span class="chip bg-color">劳动教育</span>
                                 </a>
                             
                         </div>
@@ -676,16 +672,16 @@
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E5%8A%B3%E5%8A%A8%E6%95%99%E8%82%B2/">
-                        <span class="chip bg-color">劳动教育</span>
-                    </a>
-                    
                     <a href="/tags/Python/">
                         <span class="chip bg-color">Python</span>
                     </a>
                     
                     <a href="/tags/%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97/">
                         <span class="chip bg-color">数据清洗</span>
+                    </a>
+                    
+                    <a href="/tags/%E5%8A%B3%E5%8A%A8%E6%95%99%E8%82%B2/">
+                        <span class="chip bg-color">劳动教育</span>
                     </a>
                     
                 </div>
