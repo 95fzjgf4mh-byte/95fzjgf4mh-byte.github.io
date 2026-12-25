@@ -2,7 +2,7 @@
 title: Python 数据清洗实践记录
 date: 2026-12-25 21:00:00
 author: 黄籽皓
-img: /medias/featureimages/15.jpg
+img: /medias/featureimages/22.jpg
 categories:
   - 数据实践
 tags:

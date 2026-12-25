@@ -2,7 +2,7 @@
 title: 《奇迹·笨小孩》观影记录
 date: 2026-12-25 19:00:00
 author: 黄籽皓
-img: /medias/featureimages/4.jpg
+img: /medias/featureimages/13.jpg
 categories:
   - 观影纪实
 tags:

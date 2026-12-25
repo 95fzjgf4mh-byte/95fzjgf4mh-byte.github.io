@@ -25,7 +25,7 @@ time:
 cover:
   showPrevNext: true
   showIndicators: true
-  autoLoop: true
+  autoLoop: false
   duration: 120
   intervalTime: 5000
   useConfig: false
