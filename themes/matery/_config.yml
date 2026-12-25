@@ -39,7 +39,7 @@ cover:
       - https://txmov2.a.yximgs.com/upic/2021/04/09/21/BMjAyMTA0MDkyMTQyNDRfMTg1ODk2MDg4N180NzUyNjAyMzA0N18xXzM=_b_B83b004b85aba8eca3ded270637616575.mp4
       - https://txmov2.a.yximgs.com/upic/2021/04/09/21/BMjAyMTA0MDkyMTU4MDNfMTg1ODk2MDg4N180NzUyNzE0MzkyNV8xXzM=_b_Bf94cee6bd181efeaca64049bd2e4e276.mp4
 dream:
-  enable: true
+  enable: false
   showTitle: true
   title: 写给热爱的话
   text: 把热爱做成日常，把日常过成风景。每一次认真记录，都是对生活的回应。
@@ -77,7 +77,7 @@ video:
   preload: auto
   volume: 0.7
 recommend:
-  enable: true
+  enable: false
   showTitle: true
   useConfig: false
 favicon: /favicon.png
@@ -132,8 +132,8 @@ snowdown:
   enable: false
 profile:
   avatar: /medias/avatar.jpg
-  career: 光影与文字的记录者
-  introduction: 你好，我是黄籽皓。这里记录我的电影观后感、成长思考与生活观察——愿我们都能在热爱里保持笨拙而真诚的坚持。
+  career: 劳动教育课程学习与实践
+  introduction: 我是黄籽皓，在这里记录劳动教育课程中的观影思考与 Python 数据清洗实践，在劳动中理解价值。
 myProjects:
   enable: true
   data:
@@ -362,9 +362,8 @@ subtitle:
   typeSpeed: 100
   backSpeed: 50
   sub:
-    - 光影里的故事，生活中的答案
-    - 所谓奇迹，不过是笨小孩不肯认输
-    - 把热爱熬成事业，把挫折写进成长
+    - 黄籽皓的个人劳动纪实博客
+    - 认真做事，踏实记录每一次收获
 navMenu:
   mleft: false
   bgColor: ' '

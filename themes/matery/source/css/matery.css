@@ -543,11 +543,15 @@ header .go-back i {
 }
 
 .index-cover {
-    height: 100vh;
+    height: 450px !important;
+}
+
+.index-cover .carousel-item {
+    height: 100% !important;
 }
 
 .post-cover {
-    height: 40vh !important;
+    height: 320px !important;
 }
 
 .bg-cover:after {
@@ -2294,3 +2298,9 @@ body.DarkMode .theme-btn:hover {
     font-weight: 900;
     color: #d9534f;
 }
+
+/* custom-home-compact */
+#toast-container { display: none !important; }
+.articles .card-image { height: 195px; overflow: hidden; }
+.articles .card-image img { height: 195px; object-fit: cover; width: 100%; }
+.articles .article-content .summary { min-height: 44px; font-size: 13px; }
