@@ -352,7 +352,7 @@ addthis:
   enable: false
   pubid: null
 subtitle:
-  enable: true
+  enable: false
   loop: true
   showCursor: true
   startDelay: 300
