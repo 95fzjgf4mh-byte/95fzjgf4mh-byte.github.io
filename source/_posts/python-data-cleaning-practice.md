@@ -26,28 +26,25 @@ tags:
 
 ## 核心清洗代码（result.py 节选）
 
-```python
-# 1. 文本字段去首尾空格（不破坏 NaN 与数值类型）
+<pre style="background:#f6f8fa;color:#24292e;padding:14px 18px;border-radius:8px;border:1px solid #dfe3e8;font-family:Consolas,Menlo,monospace;font-size:13px;line-height:1.65;white-space:pre;overflow-x:auto;"># 1. 文本字段去首尾空格（保留数值与空值原样）
 for col in df.columns:
     if pd.api.types.is_string_dtype(df[col]):
         df[col] = df[col].apply(lambda v: v.strip() if isinstance(v, str) else v)
 # 2. 全字段完全重复行去重
 df = df.drop_duplicates(keep="first")
-# 3. 评分中的 0 视为缺失，按非缺失字段数排序后业务键去重（原始模式）
+# 3. 评分 0 视为缺失，按非缺失字段数排序后业务键去重（原始模式）
 for col in ("口味", "环境", "服务"):
     df[col] = pd.to_numeric(df[col], errors="coerce").replace(0, pd.NA)
 keys = ["类别", "行政区", "Lng", "Lat"]
 df["_n"] = df.notna().sum(axis=1)
-df = (df.sort_values("_n", ascending=False)
-        .drop_duplicates(subset=keys, keep="first")
-        .drop(columns="_n"))
+df = df.sort_values("_n", ascending=False).drop_duplicates(subset=keys, keep="first")
 # 4. 中位数填补评分缺失 + 坐标范围过滤 + 导出 CSV
 for col in ("口味", "环境", "服务"):
     s = pd.to_numeric(df[col], errors="coerce")
     df[col] = s.fillna(s.median())
 mask = df["Lng"].between(120.85, 122.12) & df["Lat"].between(30.68, 31.88)
-df[mask][TARGET_COLUMNS].to_csv("上海餐饮_清洗后.csv", index=False, encoding="utf-8-sig")
-```
+result = df[mask][TARGET_COLUMNS].reset_index(drop=True)
+result.to_csv("上海餐饮_清洗后.csv", index=False, encoding="utf-8-sig")</pre>
 
 ## 手工与自动化清洗的对比
 

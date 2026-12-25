@@ -14,9 +14,6 @@ menu:
   About:
     url: /about
     icon: fas fa-user-circle
-  上海餐饮数据:
-    url: https://95fzjgf4mh-byte.github.io/shanghai-catering-blog/
-    icon: fas fa-chart-bar
 time:
   enable: false
   year: 2019
